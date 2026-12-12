@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lacute Hair Products | Hair Care &amp; Combos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff9fb;
+      --surface: #ffffff;
+      --surface-soft: #ffeef4;
+      --pink: #f48fb1;
+      --pink-deep: #d85a8a;
+      --lilac: #c7a8e8;
+      --ink: #36222c;
+      --muted: #7c5f6d;
+      --border: #f6d5e2;
+      --wa: #25d366;
+      --shadow: 0 10px 24px rgba(216, 90, 138, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, #ffe3ee 0%, transparent 40%),
+        radial-gradient(circle at 92% 6%, #f2e5ff 0%, transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 108px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+    }
+
+    /* Brand Header & Banner */
+    .brand-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .banner-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      background: var(--surface-soft);
+      overflow: hidden;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .banner-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-header-inner {
+      padding: 0 18px 20px;
+      text-align: center;
+    }
+
+    .logo-wrap {
+      width: 88px;
+      height: 88px;
+      margin: -44px auto 10px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #ffd1e3, #e6d4ff);
+      box-shadow: 0 6px 16px rgba(216, 90, 138, 0.22);
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: #fff;
+    }
+
+    .brand-title {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      line-height: 1.15;
+    }
+
+    .brand-subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .cute-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 11px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--pink-deep);
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 4px 12px;
+    }
+
+    .section-head h2 {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .section-head span {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Strict 2-Items-Per-Row Grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 16px rgba(216, 90, 138, 0.07);
+      transition: transform 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--pink-deep);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 3px 9px;
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* Price ABOVE Item Title */
+    .price-row {
+      margin-bottom: 3px;
+    }
+
+    .price {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+    }
+
+    .item-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 5px;
+    }
+
+    .item-desc {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    /* Interactive Option Pills */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 11px;
+    }
+
+    .opt-pill {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .opt-pill.active {
+      background: var(--pink-deep);
+      border-color: var(--pink-deep);
+      color: #fff;
+    }
+
+    .card-actions {
+      margin-top: auto;
+    }
+
+    .add-btn {
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, var(--pink), var(--pink-deep));
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 9px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(216, 90, 138, 0.24);
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 5px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--pink-deep);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qty-val {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* Cute Care Guide Box */
+    .care-box {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 15px 16px;
+      box-shadow: 0 6px 16px rgba(216, 90, 138, 0.06);
+    }
+
+    .care-box h3 {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.12rem;
+      color: var(--pink-deep);
+      margin-bottom: 8px;
+    }
+
+    .care-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .care-list li strong {
+      color: var(--ink);
+    }
+
+    /* Fixed Bottom Oval Order Bag Bubble */
+    .bag-bubble {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 275px;
+      max-width: calc(100vw - 28px);
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      background: linear-gradient(135deg, var(--pink-deep), #a93c68);
+      color: #fff;
+      box-shadow: 0 12px 26px rgba(169, 60, 104, 0.34);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .bag-bubble-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .bag-badge {
+      background: #fff;
+      color: var(--pink-deep);
+      font-size: 0.76rem;
+      font-weight: 800;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bag-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .bag-total {
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    /* Bag Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(54, 34, 44, 0.5);
+      backdrop-filter: blur(3px);
+      z-index: 1000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 86vh;
+      background: var(--surface);
+      border-radius: 26px;
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 15px 18px;
+      background: var(--surface-soft);
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.25rem;
+      color: var(--pink-deep);
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 14px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .empty-bag {
+      text-align: center;
+      padding: 28px 10px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .bag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bag-row:last-child {
+      border-bottom: none;
+    }
+
+    .bag-row-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .bag-row-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .bag-row-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bag-mini-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--pink-deep);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .bag-row-price {
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.9rem;
+      color: var(--pink-deep);
+      min-width: 54px;
+      text-align: right;
+    }
+
+    .note-box {
+      margin-top: 12px;
+    }
+
+    .note-box label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .note-box input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+
+    .modal-footer {
+      padding: 14px 18px 18px;
+      background: var(--surface);
+      border-top: 1.5px solid var(--border);
+    }
+
+    .subtotal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .subtotal-row span:first-child {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .subtotal-row span:last-child {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    .action-stack {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 8px;
+    }
+
+    .copy-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 11px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--wa);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 11px 12px;
+      border-radius: 999px;
+      box-shadow: 0 6px 14px rgba(37, 211, 102, 0.25);
+    }
+
+    .wa-btn.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="brand-card">
+      <div class="banner-wrap">
+        <img src="IMG_5258.jpg" alt="Lacute Hair Products Banner" />
+      </div>
+      <div class="brand-header-inner">
+        <div class="logo-wrap">
+          <img src="IMG_5257.jpg" alt="Lacute Hair Products Logo" />
+        </div>
+        <h1 class="brand-title">Lacute Hair Products</h1>
+        <p class="brand-subtitle">Sweet &amp; simple hair care bundles, horse shampoo &amp; hair food</p>
+        <div class="cute-pill">✨ Easy WhatsApp Ordering</div>
+      </div>
+    </header>
+
+    <div class="section-head">
+      <h2>Hair Care Menu</h2>
+      <span>Tap to build your bag</span>
+    </div>
+
+    <main class="catalog-grid" id="catalogGrid"></main>
+
+    <section class="care-box">
+      <h3>Quick Hair Care Highlights</h3>
+      <ul class="care-list">
+        <li><strong>Combo 1 (R200):</strong> Great starter pick if it's your first time trying Lacute Hair Products.</li>
+        <li><strong>Horse Shampoo 1L (R100):</strong> Helps increase hair volume and thickness; works even better paired with horse conditioner and hair food.</li>
+        <li><strong>Combo 3 (R320):</strong> Full routine bundle with hair food, oil, shampoo, and conditioner.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- Fixed Bottom Oval Order Bag Bubble -->
+  <button type="button" class="bag-bubble" id="openBagBtn" aria-label="Open order bag">
+    <div class="bag-bubble-left">
+      <span class="bag-badge" id="bagCount">0</span>
+      <span class="bag-label">Order Bag</span>
+    </div>
+    <span class="bag-total" id="bagBubbleTotal">R0</span>
+  </button>
+
+  <!-- Bag Summary Modal -->
+  <div class="modal-backdrop" id="bagModal" role="dialog" aria-modal="true" aria-labelledby="bagModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="bagModalTitle">Your Order Bag 💕</h3>
+        <button type="button" class="close-btn" id="closeBagBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="bagItemsContainer"></div>
+      <div class="modal-footer">
+        <div class="subtotal-row">
+          <span>Subtotal</span>
+          <span id="modalSubtotal">R0</span>
+        </div>
+        <div class="action-stack">
+          <button type="button" class="copy-btn" id="copyOrderBtn">Copy Summary</button>
+          <a href="#" target="_blank" rel="noopener" class="wa-btn disabled" id="waOrderLink">Send on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "27634615308";
+
+    const PRODUCTS = [
+      {
+        id: "combo-1",
+        badge: "First-Timer Pick",
+        title: "Combo 1",
+        price: 200,
+        image: "IMG_5262.jpg",
+        desc: "If it's your first time trying our products, we suggest this combo.",
+        options: ["Starter Combo"]
+      },
+      {
+        id: "horse-hair-food-250g",
+        badge: "250g",
+        title: "Horse Hair Food 250g",
+        price: 60,
+        image: "IMG_5261.jpg",
+        desc: "Nourishing 250g hair food jar for everyday scalp & hair care.",
+        options: ["250g Jar"]
+      },
+      {
+        id: "horse-shampoo-1l",
+        badge: "1L Volume",
+        title: "Horse Shampoo 1L",
+        price: 100,
+        image: "IMG_5263.jpg",
+        desc: "Increases hair volume and thickness; works better with horse conditioner and hair food.",
+        options: ["1L Bottle", "+ Conditioner & Hair Food"]
+      },
+      {
+        id: "combo-3",
+        badge: "Full Set",
+        title: "Combo 3",
+        price: 320,
+        image: "IMG_5260.jpg",
+        desc: "Hair food, oil, shampoo and conditioner.",
+        options: ["Full 4-Piece Combo"]
+      }
+    ];
+
+    const selectedOptions = {};
+    PRODUCTS.forEach(p => { selectedOptions[p.id] = p.options[0]; });
+
+    const cart = {};
+    let customerNote = "";
+
+    const catalogGrid = document.getElementById("catalogGrid");
+    const bagCountEl = document.getElementById("bagCount");
+    const bagBubbleTotalEl = document.getElementById("bagBubbleTotal");
+    const bagModal = document.getElementById("bagModal");
+    const bagItemsContainer = document.getElementById("bagItemsContainer");
+    const modalSubtotalEl = document.getElementById("modalSubtotal");
+    const waOrderLink = document.getElementById("waOrderLink");
+    const copyOrderBtn = document.getElementById("copyOrderBtn");
+
+    function getCartKey(productId, option) {
+      return `${productId}__${option}`;
+    }
+
+    function renderCatalog() {
+      catalogGrid.innerHTML = PRODUCTS.map(product => {
+        const activeOpt = selectedOptions[product.id];
+        const key = getCartKey(product.id, activeOpt);
+        const qty = cart[key] ? cart[key].qty : 0;
+
+        const pillsHtml = `<div class="pill-group">${product.options.map(opt => `
+          <button
+            type="button"
+            class="opt-pill ${opt === activeOpt ? "active" : ""}"
+            data-action="select-opt"
+            data-id="${product.id}"
+            data-opt="${opt}"
+          >${opt}</button>
+        `).join("")}</div>`;
+
+        const actionHtml = qty === 0
+          ? `<button type="button" class="add-btn" data-action="add" data-id="${product.id}">Add to Bag</button>`
+          : `<div class="qty-stepper">
+              <button type="button" class="qty-btn" data-action="dec" data-id="${product.id}">−</button>
+              <span class="qty-val">${qty}</span>
+              <button type="button" class="qty-btn" data-action="inc" data-id="${product.id}">+</button>
+            </div>`;
+
+        return `
+          <article class="card">
+            <div class="card-media">
+              <img src="${product.image}" alt="${product.title}" loading="lazy" />
+              <span class="card-badge">${product.badge}</span>
+            </div>
+            <div class="card-body">
+              <div class="price-row">
+                <span class="price">R${product.price}</span>
+              </div>
+              <h3 class="item-title">${product.title}</h3>
+              <p class="item-desc">${product.desc}</p>
+              ${pillsHtml}
+              <div class="card-actions">${actionHtml}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function updateQty(productId, option, delta) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      const key = getCartKey(productId, option);
+      const current = cart[key] ? cart[key].qty : 0;
+      const next = current + delta;
+
+      if (next <= 0) {
+        delete cart[key];
+      } else {
+        cart[key] = {
+          productId,
+          title: product.title,
+          option,
+          price: product.price,
+          qty: next
+        };
+      }
+      renderCatalog();
+      renderBag();
+    }
+
+    function buildOrderSummaryText() {
+      const entries = Object.values(cart);
+      if (!entries.length) return "";
+      let total = 0;
+      const lines = entries.map(item => {
+        const lineTotal = item.price * item.qty;
+        total += lineTotal;
+        return `• ${item.qty}x ${item.title} (${item.option}) – R${lineTotal}`;
+      });
+      let text = `Hi Lacute Hair Products! I'd like to place an order:\n\n${lines.join("\n")}\n\nTotal: R${total}`;
+      if (customerNote.trim()) {
+        text += `\nNote: ${customerNote.trim()}`;
+      }
+      return text;
+    }
+
+    function renderBag() {
+      const entries = Object.values(cart);
+      const totalItems = entries.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = entries.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      bagCountEl.textContent = totalItems;
+      bagBubbleTotalEl.textContent = `R${subtotal}`;
+      modalSubtotalEl.textContent = `R${subtotal}`;
+
+      if (!entries.length) {
+        bagItemsContainer.innerHTML = `<div class="empty-bag">Your bag is empty! Tap Add to Bag on any item ✨</div>`;
+        waOrderLink.classList.add("disabled");
+        waOrderLink.href = "#";
+        return;
+      }
+
+      const rowsHtml = entries.map(item => `
+        <div class="bag-row">
+          <div>
+            <div class="bag-row-title">${item.title}</div>
+            <div class="bag-row-meta">${item.option} • R${item.price} each</div>
+          </div>
+          <div class="bag-row-controls">
+            <button type="button" class="bag-mini-btn" data-bag-action="dec" data-id="${item.productId}" data-opt="${item.option}">−</button>
+            <span class="qty-val">${item.qty}</span>
+            <button type="button" class="bag-mini-btn" data-bag-action="inc" data-id="${item.productId}" data-opt="${item.option}">+</button>
+          </div>
+          <div class="bag-row-price">R${item.price * item.qty}</div>
+        </div>
+      `).join("");
+
+      bagItemsContainer.innerHTML = `
+        ${rowsHtml}
+        <div class="note-box">
+          <label for="orderNoteInput">Delivery / Collection Note (Optional)</label>
+          <input id="orderNoteInput" type="text" placeholder="e.g. Area / delivery preference..." value="${customerNote.replace(/"/g, "&quot;")}" />
+        </div>
+      `;
+
+      const noteInput = document.getElementById("orderNoteInput");
+      noteInput.addEventListener("input", e => {
+        customerNote = e.target.value;
+        updateWhatsAppHref();
+      });
+
+      waOrderLink.classList.remove("disabled");
+      updateWhatsAppHref();
+    }
+
+    function updateWhatsAppHref() {
+      const msg = buildOrderSummaryText();
+      waOrderLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    catalogGrid.addEventListener("click", e => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+
+      if (action === "select-opt") {
+        selectedOptions[id] = btn.dataset.opt;
+        renderCatalog();
+      } else if (action === "add" || action === "inc") {
+        updateQty(id, selectedOptions[id], 1);
+      } else if (action === "dec") {
+        updateQty(id, selectedOptions[id], -1);
+      }
+    });
+
+    bagItemsContainer.addEventListener("click", e => {
+      const btn = e.target.closest("[data-bag-action]");
+      if (!btn) return;
+      const delta = btn.dataset.bagAction === "inc" ? 1 : -1;
+      updateQty(btn.dataset.id, btn.dataset.opt, delta);
+    });
+
+    document.getElementById("openBagBtn").addEventListener("click", () => {
+      renderBag();
+      bagModal.classList.add("open");
+    });
+
+    document.getElementById("closeBagBtn").addEventListener("click", () => {
+      bagModal.classList.remove("open");
+    });
+
+    bagModal.addEventListener("click", e => {
+      if (e.target === bagModal) bagModal.classList.remove("open");
+    });
+
+    copyOrderBtn.addEventListener("click", async () => {
+      const summary = buildOrderSummaryText();
+      if (!summary) return;
+      try {
+        await navigator.clipboard.writeText(summary);
+        copyOrderBtn.textContent = "Copied!";
+        setTimeout(() => { copyOrderBtn.textContent = "Copy Summary"; }, 1800);
+      } catch {
+        copyOrderBtn.textContent = "Select & Copy";
+        setTimeout(() => { copyOrderBtn.textContent = "Copy Summary"; }, 1800);
+      }
+    });
+
+    renderCatalog();
+    renderBag();
+  </script>
+</body>
+</html>
